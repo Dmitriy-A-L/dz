@@ -9,6 +9,7 @@ bins.json
 test.json
 habits.json
 todo.txt
+test.http
 
 # Test binary, built with `go test -c`
 *.test
