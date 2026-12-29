@@ -14,12 +14,6 @@ func main() {
 		dsn = "postgres://habits_user:habits_pass@localhost:5432/habits_db?sslmode=disable"
 	}
 
-	// 1. Накатываем миграции перед запуском сервера (если функция runMigrations уже добавлена)
-	// if err := runMigrations(dsn); err != nil {
-	// 	log.Fatalf("Ошибка миграций БД: %v", err)
-	// }
-
-	// 2. Подключаем пул соединений к PostgreSQL
 	ctx := context.Background()
 	db, err := NewDB(ctx, dsn)
 	if err != nil {
@@ -29,7 +23,6 @@ func main() {
 
 	log.Println("Подключение к PostgreSQL: OK")
 
-	// 3. Настраиваем маршруты HTTP-сервера
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/habits", db.habitsHandler)

@@ -2,8 +2,6 @@ module habits-tracker
 
 go 1.26.5
 
-replace github.com/jackc/pgx/v5 => C:/dev/pgx/pgx-master
-
 require github.com/jackc/pgx/v5 v5.14.1
 
 require (
